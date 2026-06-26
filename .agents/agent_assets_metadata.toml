@@ -102,3 +102,21 @@ id = "oyVMflbr7cRplZQ-yXrZO"
 uri = "file://attached_assets/generated_images/full_top_down_satellite_52e1.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "ysEBP3aQzC4J6hjz9qoBL"
+uri = "file://attached_assets/generated_images/full_top_down_overhead_6343.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "fOMEj75BIPoOPuXTChGet"
+uri = "file://attached_assets/generated_images/full_top_down_overhead_01dd.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "rpgA4nsXs59n7pWSsToQj"
+uri = "file://attached_assets/generated_images/full_top_down_overhead_1958.png"
+type = "image"
+title = "generated_image"
