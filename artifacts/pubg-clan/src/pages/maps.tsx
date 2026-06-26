@@ -1,9 +1,65 @@
 import { useState } from "react";
 import { useListMaps } from "@workspace/api-client-react";
-import { Map as MapIcon, Users, Maximize, X, Shield } from "lucide-react";
+import { Map as MapIcon, Users, Maximize, X, Shield, MapPin } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import type { GameMap } from "@workspace/api-client-react/src/generated/api.schemas";
+
+const MAP_ZONES: Record<string, { name: string; hot: boolean }[]> = {
+  إيرانجيل: [
+    { name: "Pochinki", hot: true },
+    { name: "School", hot: true },
+    { name: "Georgopol", hot: true },
+    { name: "Mylta Power", hot: false },
+    { name: "Rozhok", hot: true },
+    { name: "Yasnaya Polyana", hot: false },
+    { name: "Lipovka", hot: false },
+    { name: "Primorsk", hot: false },
+    { name: "Novorepnoye", hot: false },
+    { name: "Military Base", hot: true },
+    { name: "Sosnovka", hot: false },
+    { name: "Ferry Pier", hot: false },
+  ],
+  ميراماري: [
+    { name: "Los Leones", hot: true },
+    { name: "Miramar City", hot: false },
+    { name: "El Pozo", hot: true },
+    { name: "San Martin", hot: true },
+    { name: "Monte Nuevo", hot: false },
+    { name: "Hacienda del Patron", hot: true },
+    { name: "Pecado", hot: true },
+    { name: "La Cobreria", hot: false },
+    { name: "Chumacera", hot: false },
+    { name: "Cruz Del Valle", hot: false },
+    { name: "Graveyard", hot: false },
+  ],
+  ساندوك: [
+    { name: "Boot Camp", hot: true },
+    { name: "Paradise Resort", hot: true },
+    { name: "Ruins", hot: true },
+    { name: "Cave", hot: false },
+    { name: "Docks", hot: false },
+    { name: "Pai Nan", hot: false },
+    { name: "Ban Tai", hot: false },
+    { name: "Ha Tinh", hot: false },
+    { name: "Camp Bravo", hot: false },
+    { name: "Camp Alpha", hot: false },
+    { name: "Khao", hot: false },
+    { name: "Na Kham", hot: false },
+  ],
+  روندو: [
+    { name: "Old Town", hot: true },
+    { name: "Harbor", hot: true },
+    { name: "Cliff District", hot: false },
+    { name: "Market", hot: true },
+    { name: "Villa Heights", hot: false },
+    { name: "Lighthouse", hot: false },
+    { name: "Underground", hot: false },
+    { name: "Warehouse District", hot: false },
+    { name: "Coastal Road", hot: false },
+    { name: "Plaza", hot: false },
+  ],
+};
 
 export default function Maps() {
   const { data: maps, isLoading } = useListMaps();
@@ -16,7 +72,7 @@ export default function Maps() {
           <MapIcon className="w-8 h-8 text-primary" />
           ساحات المعارك
         </h1>
-        <p className="text-muted-foreground mt-2">اضغط على أي خريطة لعرض تفاصيلها كاملة.</p>
+        <p className="text-muted-foreground mt-2">اضغط على أي خريطة لعرض تفاصيلها ومناطقها كاملة.</p>
       </div>
 
       {isLoading ? (
@@ -48,6 +104,8 @@ export default function Maps() {
 
 function MapCard({ gameMap, onClick }: { gameMap: GameMap; onClick: () => void }) {
   const imageUrl = gameMap.imageUrl || "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop";
+  const zones = MAP_ZONES[gameMap.name] ?? [];
+  const hotZones = zones.filter(z => z.hot);
 
   return (
     <button
@@ -63,7 +121,7 @@ function MapCard({ gameMap, onClick }: { gameMap: GameMap; onClick: () => void }
         />
         <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="bg-primary/90 text-black font-bold text-sm px-4 py-2 rounded-full">
-            عرض التفاصيل
+            عرض الخريطة
           </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 p-6 z-20 flex justify-between items-end">
@@ -83,28 +141,36 @@ function MapCard({ gameMap, onClick }: { gameMap: GameMap; onClick: () => void }
           </div>
         </div>
       </div>
-      {gameMap.description && (
-        <div className="p-5 text-right">
+      <div className="p-5 text-right space-y-3">
+        {gameMap.description && (
           <p className="text-muted-foreground leading-relaxed text-sm line-clamp-2">
             {gameMap.description}
           </p>
-        </div>
-      )}
+        )}
+        {hotZones.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 justify-end">
+            {hotZones.map(z => (
+              <span key={z.name} className="text-xs bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded font-mono">
+                🔥 {z.name}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     </button>
   );
 }
 
 function MapDetail({ gameMap, onClose }: { gameMap: GameMap; onClose: () => void }) {
   const imageUrl = gameMap.imageUrl || "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop";
+  const zones = MAP_ZONES[gameMap.name] ?? [];
+  const hotZones = zones.filter(z => z.hot);
+  const normalZones = zones.filter(z => !z.hot);
 
   return (
     <div className="flex flex-col">
       <div className="relative aspect-[16/7] overflow-hidden">
-        <img
-          src={imageUrl}
-          alt={gameMap.name}
-          className="w-full h-full object-cover"
-        />
+        <img src={imageUrl} alt={gameMap.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40" />
         <button
           onClick={onClose}
@@ -139,6 +205,47 @@ function MapDetail({ gameMap, onClose }: { gameMap: GameMap; onClose: () => void
           </div>
         )}
 
+        {zones.length > 0 && (
+          <div className="space-y-4">
+            <h4 className="text-sm font-bold text-white flex items-center gap-2 justify-end">
+              <MapPin className="w-4 h-4 text-primary" />
+              مناطق الخريطة
+            </h4>
+
+            {hotZones.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground text-right">🔥 مناطق ساخنة — كثيرة اللقطات</p>
+                <div className="flex flex-wrap gap-2 justify-end">
+                  {hotZones.map(z => (
+                    <span
+                      key={z.name}
+                      className="text-sm bg-primary/20 text-primary border border-primary/50 px-3 py-1 rounded-lg font-mono font-bold"
+                    >
+                      {z.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {normalZones.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground text-right">مناطق أخرى</p>
+                <div className="flex flex-wrap gap-2 justify-end">
+                  {normalZones.map(z => (
+                    <span
+                      key={z.name}
+                      className="text-sm bg-background/60 text-muted-foreground border border-border px-3 py-1 rounded-lg font-mono"
+                    >
+                      {z.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {gameMap.fullMapUrl && (
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-primary flex items-center gap-2 justify-end">
@@ -160,15 +267,9 @@ function MapDetail({ gameMap, onClose }: { gameMap: GameMap; onClose: () => void
 }
 
 function StatBox({
-  icon,
-  label,
-  value,
-  valueClass = "text-white",
+  icon, label, value, valueClass = "text-white",
 }: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  valueClass?: string;
+  icon: React.ReactNode; label: string; value: string; valueClass?: string;
 }) {
   return (
     <div className="bg-background/60 border border-border rounded-xl p-4 text-center flex flex-col items-center gap-2">
@@ -181,11 +282,7 @@ function StatBox({
 
 function getArabicTerrain(terrain: string) {
   const terrains: Record<string, string> = {
-    Desert: "صحراوي",
-    Tropical: "استوائي",
-    Snow: "ثلجي",
-    Temperate: "معتدل",
-    Urban: "حضري",
+    Desert: "صحراوي", Tropical: "استوائي", Snow: "ثلجي", Temperate: "معتدل", Urban: "حضري",
   };
   return terrains[terrain] || terrain;
 }

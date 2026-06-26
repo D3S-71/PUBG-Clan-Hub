@@ -120,3 +120,27 @@ id = "rpgA4nsXs59n7pWSsToQj"
 uri = "file://attached_assets/generated_images/full_top_down_overhead_1958.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "B_IlKEJNPw0iALErcNgY7"
+uri = "file://attached_assets/generated_images/pubg_erangel_game_map_25b8.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "wZM6m8ETW5NDcXRPcVRxj"
+uri = "file://attached_assets/generated_images/pubg_miramar_game_map_47ff.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "I7MmGaWpOp0-Hx9njWwNi"
+uri = "file://attached_assets/generated_images/pubg_sanhok_game_map_e6b3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "S_YTVsepB19KbtvkxKNeg"
+uri = "file://attached_assets/generated_images/pubg_rondo_game_map_fc36.png"
+type = "image"
+title = "generated_image"
