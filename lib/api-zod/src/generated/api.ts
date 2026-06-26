@@ -144,6 +144,7 @@ export const ListMapsResponseItem = zod.object({
   "terrain": zod.string().describe('Terrain type: Desert, Tropical, Snow, Temperate, Urban'),
   "description": zod.string().nullish(),
   "imageUrl": zod.string().nullish(),
+  "fullMapUrl": zod.string().nullish().describe('Full top-down overhead map image'),
   "maxPlayers": zod.number().optional(),
   "isActive": zod.boolean().optional()
 })
@@ -164,6 +165,7 @@ export const GetMapResponse = zod.object({
   "terrain": zod.string().describe('Terrain type: Desert, Tropical, Snow, Temperate, Urban'),
   "description": zod.string().nullish(),
   "imageUrl": zod.string().nullish(),
+  "fullMapUrl": zod.string().nullish().describe('Full top-down overhead map image'),
   "maxPlayers": zod.number().optional(),
   "isActive": zod.boolean().optional()
 })

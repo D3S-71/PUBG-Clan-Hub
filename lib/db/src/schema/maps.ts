@@ -9,6 +9,7 @@ export const mapsTable = pgTable("maps", {
   terrain: text("terrain").notNull(),
   description: text("description"),
   imageUrl: text("image_url"),
+  fullMapUrl: text("full_map_url"),
   maxPlayers: integer("max_players").default(100),
   isActive: boolean("is_active").default(true),
 });

@@ -64,6 +64,11 @@ export interface GameMap {
   description?: string | null;
   /** @nullable */
   imageUrl?: string | null;
+  /**
+     * Full top-down overhead map image
+     * @nullable
+     */
+  fullMapUrl?: string | null;
   maxPlayers?: number;
   isActive?: boolean;
 }

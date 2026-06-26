@@ -38,7 +38,7 @@ export default function Maps() {
       )}
 
       <Dialog open={!!selected} onOpenChange={(open) => { if (!open) setSelected(null); }}>
-        <DialogContent className="max-w-3xl p-0 overflow-hidden bg-card border-border gap-0">
+        <DialogContent className="max-w-4xl p-0 overflow-hidden bg-card border-border gap-0 max-h-[90vh] overflow-y-auto">
           {selected && <MapDetail gameMap={selected} onClose={() => setSelected(null)} />}
         </DialogContent>
       </Dialog>
@@ -136,6 +136,22 @@ function MapDetail({ gameMap, onClose }: { gameMap: GameMap; onClose: () => void
           <div className="bg-background/60 rounded-xl p-4 border border-border">
             <h4 className="text-sm font-bold text-primary mb-2">نبذة عن الخريطة</h4>
             <p className="text-muted-foreground leading-relaxed">{gameMap.description}</p>
+          </div>
+        )}
+
+        {gameMap.fullMapUrl && (
+          <div className="space-y-3">
+            <h4 className="text-sm font-bold text-primary flex items-center gap-2 justify-end">
+              <MapIcon className="w-4 h-4" />
+              الخريطة الكاملة
+            </h4>
+            <div className="rounded-xl overflow-hidden border border-border/60 bg-background/40">
+              <img
+                src={gameMap.fullMapUrl}
+                alt={`خريطة ${gameMap.name} كاملة`}
+                className="w-full h-auto object-contain"
+              />
+            </div>
           </div>
         )}
       </div>

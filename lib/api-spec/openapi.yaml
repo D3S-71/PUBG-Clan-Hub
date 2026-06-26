@@ -301,6 +301,9 @@ components:
           type: ["string", "null"]
         imageUrl:
           type: ["string", "null"]
+        fullMapUrl:
+          type: ["string", "null"]
+          description: "Full top-down overhead map image"
         maxPlayers:
           type: integer
         isActive:
