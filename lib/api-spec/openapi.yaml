@@ -1,15 +1,20 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: PUBG Clan Website API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: players
+    description: Clan player operations
+  - name: maps
+    description: PUBG maps operations
+  - name: clan
+    description: Clan info operations
 paths:
   /healthz:
     get:
@@ -24,6 +29,179 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /players:
+    get:
+      operationId: listPlayers
+      tags: [players]
+      summary: List all players
+      responses:
+        "200":
+          description: List of players
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Player"
+    post:
+      operationId: createPlayer
+      tags: [players]
+      summary: Add a player
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Player"
+
+  /players/{id}:
+    get:
+      operationId: getPlayer
+      tags: [players]
+      summary: Get a player by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Player"
+        "404":
+          description: Not found
+    patch:
+      operationId: updatePlayer
+      tags: [players]
+      summary: Update a player
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Player"
+        "404":
+          description: Not found
+    delete:
+      operationId: deletePlayer
+      tags: [players]
+      summary: Delete a player
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /maps:
+    get:
+      operationId: listMaps
+      tags: [maps]
+      summary: List all PUBG maps
+      responses:
+        "200":
+          description: List of maps
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GameMap"
+
+  /maps/{id}:
+    get:
+      operationId: getMap
+      tags: [maps]
+      summary: Get a map by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Map
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GameMap"
+        "404":
+          description: Not found
+
+  /clan:
+    get:
+      operationId: getClan
+      tags: [clan]
+      summary: Get clan info
+      responses:
+        "200":
+          description: Clan info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Clan"
+    patch:
+      operationId: updateClan
+      tags: [clan]
+      summary: Update clan info
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClanUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Clan"
+
+  /clan/stats:
+    get:
+      operationId: getClanStats
+      tags: [clan]
+      summary: Get aggregated clan statistics
+      responses:
+        "200":
+          description: Clan stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClanStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +212,152 @@ components:
       required:
         - status
 
+    Player:
+      type: object
+      required: [id, username, role, rank]
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        role:
+          type: string
+          description: "Player role: IGL, Fragger, Support, Sniper, Scout, Entry"
+        rank:
+          type: string
+          description: "PUBG rank tier: Bronze, Silver, Gold, Platinum, Diamond, Master, Predator"
+        kills:
+          type: ["integer", "null"]
+        wins:
+          type: ["integer", "null"]
+        kd:
+          type: ["number", "null"]
+        joinedAt:
+          type: string
+        avatarUrl:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        isCaptain:
+          type: boolean
+
+    PlayerInput:
+      type: object
+      required: [username, role, rank]
+      properties:
+        username:
+          type: string
+          minLength: 2
+        role:
+          type: string
+        rank:
+          type: string
+        kills:
+          type: integer
+        wins:
+          type: integer
+        kd:
+          type: number
+        bio:
+          type: string
+        isCaptain:
+          type: boolean
+
+    PlayerUpdate:
+      type: object
+      properties:
+        username:
+          type: string
+        role:
+          type: string
+        rank:
+          type: string
+        kills:
+          type: integer
+        wins:
+          type: integer
+        kd:
+          type: number
+        bio:
+          type: string
+        isCaptain:
+          type: boolean
+
+    GameMap:
+      type: object
+      required: [id, name, size, terrain]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        size:
+          type: string
+          description: "Map size e.g. 8x8 km"
+        terrain:
+          type: string
+          description: "Terrain type: Desert, Tropical, Snow, Temperate, Urban"
+        description:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        maxPlayers:
+          type: integer
+        isActive:
+          type: boolean
+
+    Clan:
+      type: object
+      required: [id, name, tag]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        tag:
+          type: string
+        motto:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        founded:
+          type: ["string", "null"]
+        region:
+          type: ["string", "null"]
+
+    ClanUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        tag:
+          type: string
+        motto:
+          type: string
+        description:
+          type: string
+        logoUrl:
+          type: string
+        founded:
+          type: string
+        region:
+          type: string
+
+    ClanStats:
+      type: object
+      required: [totalPlayers, totalKills, totalWins, avgKd, topRole]
+      properties:
+        totalPlayers:
+          type: integer
+        totalKills:
+          type: integer
+        totalWins:
+          type: integer
+        avgKd:
+          type: number
+        topRole:
+          type: string
+        captainUsername:
+          type: ["string", "null"]

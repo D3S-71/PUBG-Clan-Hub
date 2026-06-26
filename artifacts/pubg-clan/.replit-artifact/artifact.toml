@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PUBG Clan Website"
+version = "1.0.0"
+id = "artifacts/pubg-clan"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25731
+
+[services.development]
+run = "pnpm --filter @workspace/pubg-clan run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pubg-clan", "run", "build" ]
+publicDir = "artifacts/pubg-clan/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25731"
+BASE_PATH = "/"

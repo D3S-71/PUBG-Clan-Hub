@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "eGdudJU2KJlW6NweKN6xx"
+uri = "file://artifacts/pubg-clan/public/assets/avatar-1.png"
+type = "image"
+title = "Soldier portrait 1"
+
+[[generated]]
+id = "dkv9yZ8tZGmBqvcQz4oZS"
+uri = "file://artifacts/pubg-clan/public/assets/avatar-2.png"
+type = "image"
+title = "Soldier portrait 2"
+
+[[generated]]
+id = "VEUs7jH2mv_yDVUSQkjnw"
+uri = "file://artifacts/pubg-clan/public/assets/avatar-3.png"
+type = "image"
+title = "Soldier portrait 3"
+
+[[generated]]
+id = "nIjm9ZssI1SDSMztGxsvb"
+uri = "file://artifacts/pubg-clan/public/assets/avatar-4.png"
+type = "image"
+title = "Soldier portrait 4"
+
+[[generated]]
+id = "umszuqV-IWmewAKPOjjPa"
+uri = "file://artifacts/pubg-clan/public/assets/map-erangel.png"
+type = "image"
+title = "Erangel map"
+
+[[generated]]
+id = "kj6gaydO17ve79w4pa1K_"
+uri = "file://artifacts/pubg-clan/public/assets/map-miramar.png"
+type = "image"
+title = "Miramar map"
+
+[[generated]]
+id = "ytlunKxOItilAlG_7QhG3"
+uri = "file://artifacts/pubg-clan/public/assets/map-sanhok.png"
+type = "image"
+title = "Sanhok map"
+
+[[generated]]
+id = "Msyk-u_Y_8tvzScfXL83B"
+uri = "file://artifacts/pubg-clan/public/assets/map-vikendi.png"
+type = "image"
+title = "Vikendi map"
