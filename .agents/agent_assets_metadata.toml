@@ -144,3 +144,27 @@ id = "S_YTVsepB19KbtvkxKNeg"
 uri = "file://attached_assets/generated_images/pubg_rondo_game_map_fc36.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "En3AEKNKR5RpIh12IVckJ"
+uri = "file://attached_assets/generated_images/full_complete_top_down_f0ca.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "zXVQIfpoaRzyWXFlGDNzy"
+uri = "file://attached_assets/generated_images/full_complete_top_down_a9b2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "_TkJZj0e1J1y4q3ZSGQTT"
+uri = "file://attached_assets/generated_images/full_complete_top_down_71fc.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ptFCLehrSFt-7KRMRKSvl"
+uri = "file://attached_assets/generated_images/full_complete_top_down_5c01.png"
+type = "image"
+title = "generated_image"

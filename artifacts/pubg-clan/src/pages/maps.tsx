@@ -103,7 +103,10 @@ export default function Maps() {
 }
 
 function MapCard({ gameMap, onClick }: { gameMap: GameMap; onClick: () => void }) {
-  const imageUrl = gameMap.imageUrl || "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop";
+  const ts = Date.now();
+  const imageUrl = gameMap.fullMapUrl
+    ? `${gameMap.fullMapUrl}?v=${ts}`
+    : gameMap.imageUrl || "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop";
   const zones = MAP_ZONES[gameMap.name] ?? [];
   const hotZones = zones.filter(z => z.hot);
 
@@ -162,7 +165,10 @@ function MapCard({ gameMap, onClick }: { gameMap: GameMap; onClick: () => void }
 }
 
 function MapDetail({ gameMap, onClose }: { gameMap: GameMap; onClose: () => void }) {
-  const imageUrl = gameMap.imageUrl || "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop";
+  const ts = Date.now();
+  const imageUrl = gameMap.fullMapUrl
+    ? `${gameMap.fullMapUrl}?v=${ts}`
+    : gameMap.imageUrl || "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop";
   const zones = MAP_ZONES[gameMap.name] ?? [];
   const hotZones = zones.filter(z => z.hot);
   const normalZones = zones.filter(z => !z.hot);
