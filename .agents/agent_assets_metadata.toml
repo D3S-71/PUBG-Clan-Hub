@@ -48,3 +48,45 @@ id = "Msyk-u_Y_8tvzScfXL83B"
 uri = "file://artifacts/pubg-clan/public/assets/map-vikendi.png"
 type = "image"
 title = "Vikendi map"
+
+[[generated]]
+id = "0rNrFKC_xZPARVBL1-hcQ"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_a5aa.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "r95Ox6GFcKtrVK417uNpT"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_172f.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "voao4cbX5uSRKHqeP1KP6"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_779f.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Zlq88266dxawkw3flM3u7"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_83da.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "teAoqDp04PKQp1CVccCO4"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_e87e.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "No3WJp37Nw6tLvl6-n4Hh"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_d0c6.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "NtotL8bOAIX33-Y3jQEYw"
+uri = "file://attached_assets/generated_images/aerial_cinematic_view_of_3dd4.png"
+type = "image"
+title = "generated_image"
