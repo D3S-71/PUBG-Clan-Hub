@@ -6,7 +6,6 @@ import NotFound from "@/pages/not-found";
 import Layout from "@/components/layout";
 import Home from "@/pages/home";
 import Players from "@/pages/players";
-import Maps from "@/pages/maps";
 import Clan from "@/pages/clan";
 
 const queryClient = new QueryClient();
@@ -17,7 +16,6 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/players" component={Players} />
-        <Route path="/maps" component={Maps} />
         <Route path="/clan" component={Clan} />
         <Route component={NotFound} />
       </Switch>
