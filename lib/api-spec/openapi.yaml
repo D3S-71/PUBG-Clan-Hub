@@ -340,6 +340,8 @@ components:
           type: ["string", "null"]
         link2:
           type: ["string", "null"]
+        link3:
+          type: ["string", "null"]
 
     ClanUpdate:
       type: object
@@ -361,6 +363,8 @@ components:
         link1:
           type: string
         link2:
+          type: string
+        link3:
           type: string
 
     ClanStats:

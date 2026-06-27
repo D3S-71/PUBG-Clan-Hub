@@ -96,7 +96,7 @@ export default function Clan() {
             </div>
           </div>
 
-          {(clan?.link1 || clan?.link2) && (
+          {(clan?.link1 || clan?.link2 || clan?.link3) && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
               {clan?.link1 && (
                 <a
@@ -127,6 +127,22 @@ export default function Clan() {
                   <div className="min-w-0">
                     <p className="text-xs text-muted-foreground font-bold mb-0.5">TikTok</p>
                     <p className="text-sm font-bold text-primary truncate group-hover:underline">{clan.link2}</p>
+                  </div>
+                </a>
+              )}
+              {clan?.link3 && (
+                <a
+                  href={clan.link3}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-4 bg-background rounded-lg border border-primary/30 hover:border-primary hover:bg-primary/5 transition-colors group"
+                >
+                  <div className="p-2 rounded-md bg-primary/20 text-primary flex-shrink-0">
+                    <LinkIcon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted-foreground font-bold mb-0.5">Instagram</p>
+                    <p className="text-sm font-bold text-primary truncate group-hover:underline">{clan.link3}</p>
                   </div>
                 </a>
               )}
@@ -164,6 +180,7 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
       founded: fd.get("founded") as string,
       link1: fd.get("link1") as string,
       link2: fd.get("link2") as string,
+      link3: fd.get("link3") as string,
     };
 
     updateClan.mutate({ data }, {
@@ -212,6 +229,10 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
       <div className="grid gap-2">
         <Label htmlFor="link2">رابط TikTok</Label>
         <Input id="link2" name="link2" type="url" placeholder="https://..." defaultValue={clan?.link2 ?? ""} className="bg-background" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="link3">رابط Instagram</Label>
+        <Input id="link3" name="link3" type="url" placeholder="https://..." defaultValue={clan?.link3 ?? ""} className="bg-background" />
       </div>
       <div className="pt-4 flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onSuccess}>إلغاء</Button>

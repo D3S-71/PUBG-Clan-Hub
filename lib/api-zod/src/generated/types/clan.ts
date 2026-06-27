@@ -24,4 +24,6 @@ export interface Clan {
   link1?: string | null;
   /** @nullable */
   link2?: string | null;
+  /** @nullable */
+  link3?: string | null;
 }

@@ -98,6 +98,8 @@ export interface Clan {
   link1?: string | null;
   /** @nullable */
   link2?: string | null;
+  /** @nullable */
+  link3?: string | null;
 }
 
 export interface ClanUpdate {
@@ -110,6 +112,7 @@ export interface ClanUpdate {
   region?: string;
   link1?: string;
   link2?: string;
+  link3?: string;
 }
 
 export interface ClanStats {
