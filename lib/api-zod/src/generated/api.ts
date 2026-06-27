@@ -31,7 +31,8 @@ export const ListPlayersResponseItem = zod.object({
   "joinedAt": zod.string().optional(),
   "avatarUrl": zod.string().nullish(),
   "bio": zod.string().nullish(),
-  "isCaptain": zod.boolean().optional()
+  "isCaptain": zod.boolean().optional(),
+  "team": zod.number().nullish().describe('Team number 1-4, null if not assigned')
 })
 export const ListPlayersResponse = zod.array(ListPlayersResponseItem)
 
@@ -51,7 +52,8 @@ export const CreatePlayerBody = zod.object({
   "wins": zod.number().optional(),
   "kd": zod.number().optional(),
   "bio": zod.string().optional(),
-  "isCaptain": zod.boolean().optional()
+  "isCaptain": zod.boolean().optional(),
+  "team": zod.number().optional()
 })
 
 export const CreatePlayerResponse = zod.object({
@@ -65,7 +67,8 @@ export const CreatePlayerResponse = zod.object({
   "joinedAt": zod.string().optional(),
   "avatarUrl": zod.string().nullish(),
   "bio": zod.string().nullish(),
-  "isCaptain": zod.boolean().optional()
+  "isCaptain": zod.boolean().optional(),
+  "team": zod.number().nullish().describe('Team number 1-4, null if not assigned')
 })
 
 
@@ -87,7 +90,8 @@ export const GetPlayerResponse = zod.object({
   "joinedAt": zod.string().optional(),
   "avatarUrl": zod.string().nullish(),
   "bio": zod.string().nullish(),
-  "isCaptain": zod.boolean().optional()
+  "isCaptain": zod.boolean().optional(),
+  "team": zod.number().nullish().describe('Team number 1-4, null if not assigned')
 })
 
 
@@ -106,7 +110,8 @@ export const UpdatePlayerBody = zod.object({
   "wins": zod.number().optional(),
   "kd": zod.number().optional(),
   "bio": zod.string().optional(),
-  "isCaptain": zod.boolean().optional()
+  "isCaptain": zod.boolean().optional(),
+  "team": zod.number().optional()
 })
 
 export const UpdatePlayerResponse = zod.object({
@@ -120,7 +125,8 @@ export const UpdatePlayerResponse = zod.object({
   "joinedAt": zod.string().optional(),
   "avatarUrl": zod.string().nullish(),
   "bio": zod.string().nullish(),
-  "isCaptain": zod.boolean().optional()
+  "isCaptain": zod.boolean().optional(),
+  "team": zod.number().nullish().describe('Team number 1-4, null if not assigned')
 })
 
 

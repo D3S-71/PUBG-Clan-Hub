@@ -16,4 +16,5 @@ export interface PlayerInput {
   kd?: number;
   bio?: string;
   isCaptain?: boolean;
+  team?: number;
 }

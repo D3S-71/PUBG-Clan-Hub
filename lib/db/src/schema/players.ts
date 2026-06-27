@@ -13,6 +13,7 @@ export const playersTable = pgTable("players", {
   bio: text("bio"),
   avatarUrl: text("avatar_url"),
   isCaptain: boolean("is_captain").default(false),
+  team: integer("team"),
   joinedAt: timestamp("joined_at").defaultNow(),
 });
 

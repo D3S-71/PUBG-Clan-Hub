@@ -15,4 +15,5 @@ export interface PlayerUpdate {
   kd?: number;
   bio?: string;
   isCaptain?: boolean;
+  team?: number;
 }

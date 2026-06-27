@@ -28,6 +28,11 @@ export interface Player {
   /** @nullable */
   bio?: string | null;
   isCaptain?: boolean;
+  /**
+     * Team number 1-4, null if not assigned
+     * @nullable
+     */
+  team?: number | null;
 }
 
 export interface PlayerInput {
@@ -40,6 +45,7 @@ export interface PlayerInput {
   kd?: number;
   bio?: string;
   isCaptain?: boolean;
+  team?: number;
 }
 
 export interface PlayerUpdate {
@@ -51,6 +57,7 @@ export interface PlayerUpdate {
   kd?: number;
   bio?: string;
   isCaptain?: boolean;
+  team?: number;
 }
 
 export interface GameMap {

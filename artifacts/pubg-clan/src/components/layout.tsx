@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Crosshair, Shield, Users } from "lucide-react";
+import { Crosshair, Shield, Users, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -8,6 +8,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: "/", label: "الرئيسية", icon: Crosshair },
     { href: "/players", label: "الأعضاء", icon: Users },
+    { href: "/esports", label: "لاعبو E-Sports", icon: Trophy },
     { href: "/clan", label: "معلومات الكلان", icon: Shield },
   ];
 

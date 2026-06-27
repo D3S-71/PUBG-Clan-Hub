@@ -25,4 +25,9 @@ export interface Player {
   /** @nullable */
   bio?: string | null;
   isCaptain?: boolean;
+  /**
+     * Team number 1-4, null if not assigned
+     * @nullable
+     */
+  team?: number | null;
 }
