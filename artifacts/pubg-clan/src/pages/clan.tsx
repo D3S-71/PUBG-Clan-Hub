@@ -109,7 +109,7 @@ export default function Clan() {
                     <LinkIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs text-muted-foreground font-bold mb-0.5">الرابط الأول</p>
+                    <p className="text-xs text-muted-foreground font-bold mb-0.5">Discord</p>
                     <p className="text-sm font-bold text-primary truncate group-hover:underline">{clan.link1}</p>
                   </div>
                 </a>
@@ -125,7 +125,7 @@ export default function Clan() {
                     <LinkIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs text-muted-foreground font-bold mb-0.5">الرابط الثاني</p>
+                    <p className="text-xs text-muted-foreground font-bold mb-0.5">TikTok</p>
                     <p className="text-sm font-bold text-primary truncate group-hover:underline">{clan.link2}</p>
                   </div>
                 </a>
@@ -206,11 +206,11 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
         <Textarea id="description" name="description" defaultValue={clan?.description} className="bg-background resize-none h-24" />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="link1">الرابط الأول (Discord, Instagram, ...)</Label>
+        <Label htmlFor="link1">رابط Discord</Label>
         <Input id="link1" name="link1" type="url" placeholder="https://..." defaultValue={clan?.link1 ?? ""} className="bg-background" />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="link2">الرابط الثاني</Label>
+        <Label htmlFor="link2">رابط TikTok</Label>
         <Input id="link2" name="link2" type="url" placeholder="https://..." defaultValue={clan?.link2 ?? ""} className="bg-background" />
       </div>
       <div className="pt-4 flex justify-end gap-2">
