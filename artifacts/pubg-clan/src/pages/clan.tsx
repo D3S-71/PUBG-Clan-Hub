@@ -33,7 +33,7 @@ export default function Clan() {
       <div className="flex items-center justify-between">
         <h1 className="text-3xl md:text-4xl font-black font-display flex items-center gap-3">
           <Shield className="w-8 h-8 text-primary" />
-          معلومات القبيلة
+          معلومات الكلان
         </h1>
         <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
           <DialogTrigger asChild>
@@ -44,7 +44,7 @@ export default function Clan() {
           </DialogTrigger>
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
-              <DialogTitle className="font-display text-xl">تحديث معلومات القبيلة</DialogTitle>
+              <DialogTitle className="font-display text-xl">تحديث معلومات الكلان</DialogTitle>
             </DialogHeader>
             <ClanForm clan={clan} onSuccess={() => setIsEditOpen(false)} />
           </DialogContent>
@@ -98,7 +98,7 @@ export default function Clan() {
 
           {clan?.description && (
             <div className="mt-10">
-              <h3 className="text-xl font-bold font-display mb-4">عن القبيلة</h3>
+              <h3 className="text-xl font-bold font-display mb-4">عن الكلان</h3>
               <div className="p-6 bg-background rounded-lg border border-border leading-relaxed text-muted-foreground">
                 {clan.description}
               </div>
@@ -130,7 +130,7 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
     updateClan.mutate({ data }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetClanQueryKey() });
-        toast({ title: "تم تحديث بيانات القبيلة بنجاح" });
+        toast({ title: "تم تحديث بيانات الكلان بنجاح" });
         onSuccess();
       }
     });
@@ -140,7 +140,7 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
     <form onSubmit={handleSubmit} className="space-y-4 py-4">
       <div className="grid grid-cols-3 gap-4">
         <div className="grid gap-2 col-span-2">
-          <Label htmlFor="name">اسم القبيلة</Label>
+          <Label htmlFor="name">اسم الكلان</Label>
           <Input id="name" name="name" defaultValue={clan?.name} required className="bg-background" />
         </div>
         <div className="grid gap-2">
@@ -163,7 +163,7 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
         </div>
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="description">وصف القبيلة</Label>
+        <Label htmlFor="description">وصف الكلان</Label>
         <Textarea id="description" name="description" defaultValue={clan?.description} className="bg-background resize-none h-24" />
       </div>
       <div className="pt-4 flex justify-end gap-2">

@@ -7,8 +7,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: "/", label: "الرئيسية", icon: Crosshair },
-    { href: "/players", label: "المقاتلون", icon: Users },
-    { href: "/clan", label: "القبيلة", icon: Shield },
+    { href: "/players", label: "الأعضاء", icon: Users },
+    { href: "/clan", label: "معلومات الكلان", icon: Shield },
   ];
 
   return (

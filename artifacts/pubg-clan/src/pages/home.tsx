@@ -46,12 +46,12 @@ export default function Home() {
           <div className="mt-8 flex gap-4">
             <Link href="/players">
               <Button size="lg" className="font-bold text-lg px-8 h-14 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(255,122,0,0.4)]">
-                عرض المقاتلين
+                عرض الأعضاء
               </Button>
             </Link>
             <Link href="/clan">
               <Button variant="outline" size="lg" className="font-bold text-lg px-8 h-14 border-primary text-primary hover:bg-primary/10">
-                معلومات القبيلة
+                معلومات الكلان
               </Button>
             </Link>
           </div>
@@ -61,10 +61,10 @@ export default function Home() {
       <section>
         <div className="flex items-center gap-3 mb-6">
           <Crosshair className="w-6 h-6 text-primary" />
-          <h2 className="text-2xl font-bold font-display">إحصائيات القبيلة</h2>
+          <h2 className="text-2xl font-bold font-display">إحصائيات الكلان</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard icon={Users} label="إجمالي المقاتلين" value={stats?.totalPlayers || 0} />
+          <StatCard icon={Users} label="إجمالي الأعضاء" value={stats?.totalPlayers || 0} />
           <StatCard icon={Crosshair} label="إجمالي القتلى" value={stats?.totalKills || 0} />
           <StatCard icon={Trophy} label="إجمالي الانتصارات" value={stats?.totalWins || 0} />
           <StatCard icon={ShieldAlert} label="متوسط K/D" value={stats?.avgKd?.toFixed(2) || "0.00"} />
@@ -76,7 +76,7 @@ export default function Home() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <Trophy className="w-6 h-6 text-primary" />
-              <h2 className="text-2xl font-bold font-display">أفضل المقاتلين</h2>
+              <h2 className="text-2xl font-bold font-display">أفضل الأعضاء</h2>
             </div>
             <Link href="/players" className="text-primary hover:underline text-sm font-bold flex items-center gap-1">
               عرض الكل

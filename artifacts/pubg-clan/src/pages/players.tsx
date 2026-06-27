@@ -22,7 +22,7 @@ export default function Players() {
         <div>
           <h1 className="text-3xl md:text-4xl font-black font-display flex items-center gap-3">
             <Users className="w-8 h-8 text-primary" />
-            قائمة المقاتلين
+            قائمة الأعضاء
           </h1>
           <p className="text-muted-foreground mt-2">القوة الضاربة للقبيلة. استعرض إحصائيات وتصنيفات الأعضاء.</p>
         </div>
@@ -30,12 +30,12 @@ export default function Players() {
           <DialogTrigger asChild>
             <Button className="font-bold gap-2">
               <Plus className="w-4 h-4" />
-              إضافة مقاتل
+              إضافة عضو
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle className="font-display text-xl">تجنيد مقاتل جديد</DialogTitle>
+              <DialogTitle className="font-display text-xl">إضافة عضو جديد</DialogTitle>
             </DialogHeader>
             <PlayerForm onSuccess={() => setIsAddOpen(false)} />
           </DialogContent>
@@ -54,8 +54,8 @@ export default function Players() {
           {players?.length === 0 && (
             <div className="col-span-full py-12 text-center bg-card border border-border rounded-xl">
               <Users className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-              <h3 className="text-xl font-bold mb-2">لا يوجد مقاتلون</h3>
-              <p className="text-muted-foreground">ابدأ بتجنيد مقاتلين للقبيلة.</p>
+              <h3 className="text-xl font-bold mb-2">لا يوجد أعضاء</h3>
+              <p className="text-muted-foreground">ابدأ بإضافة أعضاء للكلان.</p>
             </div>
           )}
         </div>
@@ -71,7 +71,7 @@ function PlayerCard({ player }: { player: Player }) {
   const { toast } = useToast();
 
   const handleDelete = () => {
-    if (confirm("هل أنت متأكد من تسريح هذا المقاتل؟")) {
+    if (confirm("هل أنت متأكد من حذف هذا العضو؟")) {
       deletePlayer.mutate({ id: player.id }, {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getListPlayersQueryKey() });
@@ -248,7 +248,7 @@ function PlayerForm({ player, onSuccess }: { player?: Player, onSuccess: () => v
       <div className="pt-4 flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onSuccess}>إلغاء</Button>
         <Button type="submit" disabled={createPlayer.isPending || updatePlayer.isPending}>
-          {isEditing ? "حفظ التغييرات" : "تجنيد المقاتل"}
+          {isEditing ? "حفظ التغييرات" : "إضافة العضو"}
         </Button>
       </div>
     </form>
