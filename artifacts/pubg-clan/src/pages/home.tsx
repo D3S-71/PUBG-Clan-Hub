@@ -34,7 +34,7 @@ export default function Home() {
         <div className="relative z-20 p-8 md:p-16 flex flex-col items-start gap-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30 text-xs font-bold uppercase tracking-widest mb-2">
             <ShieldAlert className="w-4 h-4" />
-            جاهزون للاشتباك
+            71
           </div>
           <h1 className="text-5xl md:text-7xl font-black text-white font-display tracking-tight">
             {clan?.name || "الفرقة المظلمة"}
