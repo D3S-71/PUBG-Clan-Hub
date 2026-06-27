@@ -94,6 +94,10 @@ export interface Clan {
   founded?: string | null;
   /** @nullable */
   region?: string | null;
+  /** @nullable */
+  link1?: string | null;
+  /** @nullable */
+  link2?: string | null;
 }
 
 export interface ClanUpdate {
@@ -104,6 +108,8 @@ export interface ClanUpdate {
   logoUrl?: string;
   founded?: string;
   region?: string;
+  link1?: string;
+  link2?: string;
 }
 
 export interface ClanStats {

@@ -1,7 +1,7 @@
 import { useGetClan, useUpdateClan, getGetClanQueryKey } from "@workspace/api-client-react";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Shield, MapPin, Calendar, Edit3 } from "lucide-react";
+import { Shield, MapPin, Calendar, Edit3, Link as LinkIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -96,6 +96,43 @@ export default function Clan() {
             </div>
           </div>
 
+          {(clan?.link1 || clan?.link2) && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+              {clan?.link1 && (
+                <a
+                  href={clan.link1}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-4 bg-background rounded-lg border border-primary/30 hover:border-primary hover:bg-primary/5 transition-colors group"
+                >
+                  <div className="p-2 rounded-md bg-primary/20 text-primary flex-shrink-0">
+                    <LinkIcon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted-foreground font-bold mb-0.5">الرابط الأول</p>
+                    <p className="text-sm font-bold text-primary truncate group-hover:underline">{clan.link1}</p>
+                  </div>
+                </a>
+              )}
+              {clan?.link2 && (
+                <a
+                  href={clan.link2}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-4 bg-background rounded-lg border border-primary/30 hover:border-primary hover:bg-primary/5 transition-colors group"
+                >
+                  <div className="p-2 rounded-md bg-primary/20 text-primary flex-shrink-0">
+                    <LinkIcon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted-foreground font-bold mb-0.5">الرابط الثاني</p>
+                    <p className="text-sm font-bold text-primary truncate group-hover:underline">{clan.link2}</p>
+                  </div>
+                </a>
+              )}
+            </div>
+          )}
+
           {clan?.description && (
             <div className="mt-10">
               <h3 className="text-xl font-bold font-display mb-4">عن الكلان</h3>
@@ -125,6 +162,8 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
       description: fd.get("description") as string,
       region: fd.get("region") as string,
       founded: fd.get("founded") as string,
+      link1: fd.get("link1") as string,
+      link2: fd.get("link2") as string,
     };
 
     updateClan.mutate({ data }, {
@@ -165,6 +204,14 @@ function ClanForm({ clan, onSuccess }: { clan: any, onSuccess: () => void }) {
       <div className="grid gap-2">
         <Label htmlFor="description">وصف الكلان</Label>
         <Textarea id="description" name="description" defaultValue={clan?.description} className="bg-background resize-none h-24" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="link1">الرابط الأول (Discord, Instagram, ...)</Label>
+        <Input id="link1" name="link1" type="url" placeholder="https://..." defaultValue={clan?.link1 ?? ""} className="bg-background" />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="link2">الرابط الثاني</Label>
+        <Input id="link2" name="link2" type="url" placeholder="https://..." defaultValue={clan?.link2 ?? ""} className="bg-background" />
       </div>
       <div className="pt-4 flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onSuccess}>إلغاء</Button>

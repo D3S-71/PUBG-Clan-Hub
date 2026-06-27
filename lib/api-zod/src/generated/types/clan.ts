@@ -20,4 +20,8 @@ export interface Clan {
   founded?: string | null;
   /** @nullable */
   region?: string | null;
+  /** @nullable */
+  link1?: string | null;
+  /** @nullable */
+  link2?: string | null;
 }

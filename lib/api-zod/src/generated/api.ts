@@ -188,7 +188,9 @@ export const GetClanResponse = zod.object({
   "description": zod.string().nullish(),
   "logoUrl": zod.string().nullish(),
   "founded": zod.string().nullish(),
-  "region": zod.string().nullish()
+  "region": zod.string().nullish(),
+  "link1": zod.string().nullish(),
+  "link2": zod.string().nullish()
 })
 
 
@@ -202,7 +204,9 @@ export const UpdateClanBody = zod.object({
   "description": zod.string().optional(),
   "logoUrl": zod.string().optional(),
   "founded": zod.string().optional(),
-  "region": zod.string().optional()
+  "region": zod.string().optional(),
+  "link1": zod.string().optional(),
+  "link2": zod.string().optional()
 })
 
 export const UpdateClanResponse = zod.object({
@@ -213,7 +217,9 @@ export const UpdateClanResponse = zod.object({
   "description": zod.string().nullish(),
   "logoUrl": zod.string().nullish(),
   "founded": zod.string().nullish(),
-  "region": zod.string().nullish()
+  "region": zod.string().nullish(),
+  "link1": zod.string().nullish(),
+  "link2": zod.string().nullish()
 })
 
 

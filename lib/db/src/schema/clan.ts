@@ -11,6 +11,8 @@ export const clanTable = pgTable("clan", {
   logoUrl: text("logo_url"),
   founded: text("founded"),
   region: text("region"),
+  link1: text("link1"),
+  link2: text("link2"),
 });
 
 export const insertClanSchema = createInsertSchema(clanTable).omit({ id: true });

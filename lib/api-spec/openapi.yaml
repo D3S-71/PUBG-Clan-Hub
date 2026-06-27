@@ -336,6 +336,10 @@ components:
           type: ["string", "null"]
         region:
           type: ["string", "null"]
+        link1:
+          type: ["string", "null"]
+        link2:
+          type: ["string", "null"]
 
     ClanUpdate:
       type: object
@@ -353,6 +357,10 @@ components:
         founded:
           type: string
         region:
+          type: string
+        link1:
+          type: string
+        link2:
           type: string
 
     ClanStats:

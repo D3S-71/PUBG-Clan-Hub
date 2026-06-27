@@ -14,4 +14,6 @@ export interface ClanUpdate {
   logoUrl?: string;
   founded?: string;
   region?: string;
+  link1?: string;
+  link2?: string;
 }
